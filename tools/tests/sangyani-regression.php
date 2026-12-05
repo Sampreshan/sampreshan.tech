@@ -53,6 +53,7 @@ foreach($bank as $level=>$data) { check(count($data['items'])===50,'50 cards eac
 // Bank quality: exact questions are independent of option order or option changes.
 $audit = sp_quiz_audit_cards( sp_quiz_bank_cards( $bank ) );
 check( empty( $audit['duplicateQuestions'] ), 'no normalized duplicate questions in bank' );
+check( empty( $audit['missingMeanings'] ), 'every option label has a learner glossary meaning' );
 $fixtures = array(
     'A' => array( 'Which ceremony marks the first haircut?', 'Mundan', 'Naming', 'Learning', 'Marriage' ),
     'B' => array( ' WHICH ceremony marks the FIRST haircut!!! ', 'Marriage', 'Naming', 'Mundan', 'Learning' ),
