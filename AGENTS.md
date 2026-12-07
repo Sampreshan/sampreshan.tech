@@ -74,3 +74,19 @@ third-party source lists on the page. Show the credit with
 - Before release, check the changed public copy in all supported languages, guest
   and signed-in views, promotional entry points, responsive layouts and printable
   reports. Do not reintroduce the wording removed on 2026-11-04 in a later build.
+
+## Animation controls (owner rule, 2026-11-28)
+
+- Applies to all pages, apps, popups, menus and future work on all four domains.
+- Small decorative animations (icons, subtle glows, hover effects, brief transitions)
+  run normally without any visible pause/play control or animation instruction.
+- Only substantial, continuously moving scenes, films and rotating galleries get
+  a compact pause/play icon in the site's own theme and icon set: 20 px glyph,
+  round 44 px touch target, no visible action words in any language.
+- Never display “Pause animation / एनिमेशन रोकें”, “Pause motion”, “Resume motion”
+  or equivalent captions, banners or button text. Use an accessible aria-label and
+  title, keyboard focus, and update the icon and accessible name with playback state.
+- Respect prefers-reduced-motion and existing offscreen/background suspension.
+  A control must actually pause/resume its own scene without changing app results.
+- This rule refines the earlier media-control rules: do not add controls to small
+  animations. Verify supported languages, phone/tablet/desktop and light/dark surfaces.
