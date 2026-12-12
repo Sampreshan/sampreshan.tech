@@ -44,8 +44,19 @@ if ( 'POST' === $_SERVER['REQUEST_METHOD'] && isset( $_POST['sp_contact_nonce'] 
                 nl2br( esc_html( $contact_message ) )
             );
 
-            $sent = wp_mail( $to, '[SampreShan] ' . ( $contact_subject ?: 'Contact Form' ), $body, $headers );
-
+            $token = $_POST['sp_submission'] ?? '';
+            $reference = function_exists( 'SampreShan\\ContactLeads\\reserve' )
+                ? \SampreShan\ContactLeads\reserve( is_string( $token ) ? $token : '' ) : 0;
+            $sent = -1 === $reference;
+            if ( $reference >= 0 ) {
+                if ( $reference ) {
+                    $headers[] = 'X-Sampreshan-Contact: ' . $reference;
+                }
+                $sent = wp_mail( $to, '[SampreShan] ' . ( $contact_subject ?: 'Contact Form' ), $body, $headers );
+                if ( $reference ) {
+                    \SampreShan\ContactLeads\handoff( $reference, (bool) $sent );
+                }
+            }
             if ( $sent ) {
                 $form_sent = true;
             } else {
@@ -132,6 +143,18 @@ if ( 'POST' === $_SERVER['REQUEST_METHOD'] && isset( $_POST['sp_contact_nonce'] 
 
                 <form class="sp-contact-form" method="post" action="<?php echo esc_url( wp_unslash( $_SERVER['REQUEST_URI'] ?? get_permalink() ) ); ?>" novalidate>
                     <?php wp_nonce_field( 'sp_contact_submit', 'sp_contact_nonce' ); ?>
+
+                    <input type="hidden" name="sp_submission" value="">
+                    <script>
+                        (function (field) {
+                            if (window.crypto && window.crypto.randomUUID) {
+                                field.value = window.crypto.randomUUID();
+                                field.form.addEventListener('input', function () {
+                                    field.value = window.crypto.randomUUID();
+                                });
+                            }
+                        })(document.currentScript.previousElementSibling);
+                    </script>
 
                     <div class="sp-contact-form__row">
                         <div class="sp-contact-form__field">
