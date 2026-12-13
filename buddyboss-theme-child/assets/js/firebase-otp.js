@@ -7,16 +7,16 @@
 (function () {
     'use strict';
 
-    // Firebase config — canonical copy lives in PHP (sp_firebase_config(),
-    // same snippet pasted into Digits → Settings → Firebase). The localized
-    // `SampreshanFirebase.config` wins; hardcoded values are fallback only.
+    // Firebase config. The canonical copy lives in PHP (`sp_firebase_config()`).
+    // The localized `SampreshanFirebase.config` wins; hardcoded values are
+    // fallback only.
     const fallbackConfig = {
-        apiKey: "AIzaSyBd_Hl4uaivSnm3Ue0N_xcKexKX4PIIUpI",
-        authDomain: "sampreshan-tech.firebaseapp.com",
-        projectId: "sampreshan-tech",
-        storageBucket: "sampreshan-tech.firebasestorage.app",
-        messagingSenderId: "780707453290",
-        appId: "1:780707453290:web:464c33fa9720bbe1e6ed13",
+        apiKey: "AIzaSyDUL5PNkbzQKyuBddpl28kvZXQBuI51kEw",
+        authDomain: "shivbodh-projects.firebaseapp.com",
+        projectId: "shivbodh-projects",
+        storageBucket: "shivbodh-projects.firebasestorage.app",
+        messagingSenderId: "374979585393",
+        appId: "1:374979585393:web:c6e7ce41bd9759a118c2d0",
         measurementId: "G-TXRBLN47KQ"
     };
     const localized = (typeof window.SampreshanFirebase !== 'undefined') ? window.SampreshanFirebase : {};
