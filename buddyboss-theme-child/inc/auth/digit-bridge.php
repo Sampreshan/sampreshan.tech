@@ -18,16 +18,15 @@
  *      and the "redirect wp-login.php" change shipped in 8.6.1 means
  *      our `login_init` redirect is redundant).
  *
- * Digits + Firebase setup (sampreshan-login web app):
- *   1. Firebase console → sampreshan-tech → Authentication → Sign-in
+ * Shared Firebase setup (VP Firebase Auth and Digits):
+ *   1. Firebase console → shivbodh-projects → Authentication → Sign-in
  *      method → enable "Phone".
  *   2. Authentication → Settings → Authorized domains → add
  *      "sampreshan.tech" (plus any staging domain).
- *   3. Project settings (gear) → sampreshan-login → SDK setup →
+ *   3. Project settings (gear) → Web app → SDK setup →
  *      Config → copy the snippet. It must match sp_firebase_config().
  *   4. WP admin → Digits → Settings → Gateway → Firebase → paste the
  *      Config snippet, save, and use "Test API"/send a test OTP.
- *   5. Keep our /login page: it embeds [dm-login-page] when Digits is
  *      active, so the mobile-number option renders inside our brand
  *      shell. Fallback (no Digits) uses the same Firebase project via
  *      assets/js/firebase-otp.js.
