@@ -74,7 +74,7 @@ get_header();
                 <p class="d3-cta__sub"><?php esc_html_e( 'No donations on this platform. No fees. Just a clean space for Sanatan voices to be heard — every sampradaya respected equally.', 'sampreshan-child' ); ?></p>
                 <div class="d3-cta__actions">
                     <a class="d3-btn d3-btn--primary d3-btn--lg" href="<?php echo esc_url( home_url( '/about/' ) ); ?>"><?php esc_html_e( 'About the mission', 'sampreshan-child' ); ?></a>
-                    <a class="d3-btn d3-btn--ghost d3-btn--lg" href="<?php echo esc_url( home_url( '/login/' ) ); ?>"><?php esc_html_e( 'Join the community', 'sampreshan-child' ); ?></a>
+                    <a class="d3-btn d3-btn--ghost d3-btn--lg" href="<?php echo esc_url( home_url( '/login/' ) ); ?>"><?php esc_html_e( 'Join by invitation', 'sampreshan-child' ); ?></a>
                 </div>
             </div>
         </section>

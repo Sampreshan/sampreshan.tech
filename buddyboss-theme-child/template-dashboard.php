@@ -452,7 +452,7 @@ $dashboard_feed = new WP_Query( array(
                             <li>
                                 <a class="sp-dash-action" href="<?php echo esc_url( $invites_url ); ?>">
                                     <span class="sp-dash-action__icon sp-dash-action__icon--blue" aria-hidden="true"><?php sp_icon_auto( 'mail', 'sp-icon--sm', '' ); ?></span>
-                                    <span class="sp-dash-action__text"><strong><?php esc_html_e( 'Email invites', 'sampreshan-child' ); ?></strong><small><?php esc_html_e( 'Invite others to join', 'sampreshan-child' ); ?></small></span>
+                                    <span class="sp-dash-action__text"><strong><?php esc_html_e( 'Email invites', 'sampreshan-child' ); ?></strong><small><?php esc_html_e( 'Invite people you approve to join', 'sampreshan-child' ); ?></small></span>
                                     <span aria-hidden="true">&rarr;</span>
                                 </a>
                             </li>
