@@ -27,7 +27,7 @@ $guide_url = home_url( '/community-guidelines/' );
             <div class="d3-card">
                 <div class="d3-card__icon"><?php sp_icon_auto( 'network', 'sp-icon--md', '' ); ?></div>
                 <h3 class="d3-card__title"><?php esc_html_e( 'Gather', 'sampreshan-child' ); ?></h3>
-                <p class="d3-card__text"><?php esc_html_e( 'Share with friends and community. Every signature and comment adds weight to your cause.', 'sampreshan-child' ); ?></p>
+                <p class="d3-card__text"><?php esc_html_e( 'Share with invited members and the wider community. Every signature and comment adds weight to your cause.', 'sampreshan-child' ); ?></p>
             </div>
             <div class="d3-card">
                 <div class="d3-card__icon"><?php sp_icon_auto( 'shankh', 'sp-icon--md', '' ); ?></div>
