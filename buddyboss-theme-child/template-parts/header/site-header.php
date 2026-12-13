@@ -84,7 +84,7 @@ $sp_feed_id  = $sp_feed_url ? url_to_postid( $sp_feed_url ) : 0;
                 </div>
             <?php else : ?>
                 <a class="btn btn--outline btn--sm" href="<?php echo esc_url( home_url( '/login/' ) ); ?>">Sign In</a>
-                <a class="btn btn--primary btn--sm" href="<?php echo esc_url( home_url( '/login/' ) ); ?>">Join</a>
+                <a class="btn btn--primary btn--sm" href="<?php echo esc_url( home_url( '/login/' ) ); ?>">Join by invite</a>
             <?php endif; ?>
         </div>
     </div>
