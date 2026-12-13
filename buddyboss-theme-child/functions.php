@@ -24,10 +24,11 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 
 /**
- * Firebase (sampreshan-login web app) configuration.
+ * Firebase authentication configuration.
  *
- * Digits → Settings → Firebase reads this same "Config" snippet, so keep
- * one canonical copy here and pass it to JS via `SampreshanFirebase`.
+ * The shared VP Firebase Auth plugin uses the same `shivbodh-projects`
+ * Firebase project on SampreShan and the partner sites. Keep one canonical
+ * copy here and pass it to the fallback phone flow via `SampreshanFirebase`.
  *
  * SECURITY NOTE: these are *public client identifiers*, not secrets. Firebase
  * web config is shipped to the browser by design (it is printed into the page
@@ -48,12 +49,12 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 function sp_firebase_config() {
     $config = array(
-        'apiKey'            => defined( 'SAMPRESHAN_FIREBASE_API_KEY' ) ? SAMPRESHAN_FIREBASE_API_KEY : 'AIzaSyBd_Hl4uaivSnm3Ue0N_xcKexKX4PIIUpI',
-        'authDomain'        => defined( 'SAMPRESHAN_FIREBASE_AUTH_DOMAIN' ) ? SAMPRESHAN_FIREBASE_AUTH_DOMAIN : 'sampreshan-tech.firebaseapp.com',
-        'projectId'         => defined( 'SAMPRESHAN_FIREBASE_PROJECT_ID' ) ? SAMPRESHAN_FIREBASE_PROJECT_ID : 'sampreshan-tech',
-        'storageBucket'     => defined( 'SAMPRESHAN_FIREBASE_STORAGE_BUCKET' ) ? SAMPRESHAN_FIREBASE_STORAGE_BUCKET : 'sampreshan-tech.firebasestorage.app',
-        'messagingSenderId' => defined( 'SAMPRESHAN_FIREBASE_MESSAGING_SENDER_ID' ) ? SAMPRESHAN_FIREBASE_MESSAGING_SENDER_ID : '780707453290',
-        'appId'             => defined( 'SAMPRESHAN_FIREBASE_APP_ID' ) ? SAMPRESHAN_FIREBASE_APP_ID : '1:780707453290:web:464c33fa9720bbe1e6ed13',
+        'apiKey'            => defined( 'SAMPRESHAN_FIREBASE_API_KEY' ) ? SAMPRESHAN_FIREBASE_API_KEY : 'AIzaSyDUL5PNkbzQKyuBddpl28kvZXQBuI51kEw',
+        'authDomain'        => defined( 'SAMPRESHAN_FIREBASE_AUTH_DOMAIN' ) ? SAMPRESHAN_FIREBASE_AUTH_DOMAIN : 'shivbodh-projects.firebaseapp.com',
+        'projectId'         => defined( 'SAMPRESHAN_FIREBASE_PROJECT_ID' ) ? SAMPRESHAN_FIREBASE_PROJECT_ID : 'shivbodh-projects',
+        'storageBucket'     => defined( 'SAMPRESHAN_FIREBASE_STORAGE_BUCKET' ) ? SAMPRESHAN_FIREBASE_STORAGE_BUCKET : 'shivbodh-projects.firebasestorage.app',
+        'messagingSenderId' => defined( 'SAMPRESHAN_FIREBASE_MESSAGING_SENDER_ID' ) ? SAMPRESHAN_FIREBASE_MESSAGING_SENDER_ID : '374979585393',
+        'appId'             => defined( 'SAMPRESHAN_FIREBASE_APP_ID' ) ? SAMPRESHAN_FIREBASE_APP_ID : '1:374979585393:web:c6e7ce41bd9759a118c2d0',
         'measurementId'     => defined( 'SAMPRESHAN_FIREBASE_MEASUREMENT_ID' ) ? SAMPRESHAN_FIREBASE_MEASUREMENT_ID : 'G-TXRBLN47KQ',
     );
     return apply_filters( 'sampreshan_firebase_config', $config );
@@ -948,10 +949,10 @@ function sampreshan_child_enqueue_styles() {
         );
     }
 
-    // Firebase OTP phone login (sampreshan-login web app). Loaded on the
-    // /login page as the Digits fallback so the mobile-number option is
-    // always visible. Config comes from sp_firebase_config() — the same
-    // snippet pasted into Digits → Settings → Firebase.
+    // Firebase OTP phone login. Loaded on the
+    // /login page as the fallback so the mobile-number option is always
+    // available. Config comes from sp_firebase_config() and matches the
+    // shared VP Firebase Auth project used by the social and email flows.
     if ( is_page_template( 'template-login.php' ) ) {
         wp_enqueue_script(
             'sampreshan-firebase-otp',
