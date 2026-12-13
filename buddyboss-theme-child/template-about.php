@@ -183,7 +183,7 @@ get_header();
         <!-- CTA -->
         <section class="sp-page__cta">
             <h2 class="sp-page__cta-title"><?php esc_html_e( 'Ready to Make a Difference?', 'sampreshan-child' ); ?></h2>
-            <p class="sp-page__cta-sub"><?php esc_html_e( 'Join thousands of community members who are raising their voice for Dharma.', 'sampreshan-child' ); ?></p>
+            <p class="sp-page__cta-sub"><?php esc_html_e( 'Join the invited Sampreshan community in raising your voice for Dharma.', 'sampreshan-child' ); ?></p>
             <div class="sp-page__cta-actions">
                 <a class="btn-3d btn-3d--lg" href="<?php echo esc_url( home_url( '/start-a-petition/' ) ); ?>">
                     <?php sp_icon_e( 'plus', 'sp-icon--sm sp-icon--white', __( 'Start', 'sampreshan-child' ) ); ?>
@@ -191,7 +191,7 @@ get_header();
                 </a>
                 <a class="btn-3d btn-3d--lg btn-3d--royal" href="<?php echo esc_url( home_url( '/login/' ) ); ?>">
                     <?php sp_icon_e( 'lock', 'sp-icon--sm sp-icon--white', __( 'Join', 'sampreshan-child' ) ); ?>
-                    <?php esc_html_e( 'Join the Community', 'sampreshan-child' ); ?>
+                    <?php esc_html_e( 'Join by Invitation', 'sampreshan-child' ); ?>
                 </a>
             </div>
         </section>
