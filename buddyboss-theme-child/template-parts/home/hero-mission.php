@@ -87,7 +87,7 @@ $is_logged_in = is_user_logged_in();
             <div class="d3-card">
                 <div class="d3-card__icon"><?php sp_icon_auto( 'network', 'sp-icon--md', '' ); ?></div>
                 <h3 class="d3-card__title"><?php esc_html_e( 'Connect Like Family', 'sampreshan-child' ); ?></h3>
-                <p class="d3-card__text"><?php esc_html_e( 'Make friends, post, share photos and videos, like, comment and discuss. The whole world\u2019s Sanatani family, on one platform.', 'sampreshan-child' ); ?></p>
+                <p class="d3-card__text"><?php esc_html_e( 'Connect with invited members, post, share photos and videos, like, comment and discuss. A trusted Sanatani community, on one platform.', 'sampreshan-child' ); ?></p>
             </div>
             <div class="d3-card">
                 <div class="d3-card__icon"><?php sp_icon_auto( 'shankh', 'sp-icon--md', '' ); ?></div>
