@@ -22,6 +22,10 @@
         var side = sides[Math.floor(Math.random() * sides.length)];
         var duration = (Math.random() * 1.5 + 3).toFixed(2);
         el.className = 'magic-flower';
+        img.width = 64;
+        img.height = 64;
+        img.loading = 'eager';
+        img.decoding = 'async';
         img.src = icons[Math.floor(Math.random() * icons.length)];
         img.alt = '';
         el.appendChild(img);

@@ -37,15 +37,7 @@ $bb_members_url = function_exists( 'bp_get_members_directory_permalink' ) ? bp_g
     <header class="sp-users__hero">
         <p class="sp-section__eyebrow"><?php esc_html_e( 'The sangha', 'sampreshan-child' ); ?></p>
         <h1 class="sp-users__title"><?php sp_icon_auto( 'network', 'sp-icon--md sp-icon--saffron', '' ); ?> <?php esc_html_e( 'Community Members', 'sampreshan-child' ); ?></h1>
-        <p class="sp-users__sub">
-            <?php
-            printf(
-                /* translators: %s = count */
-                esc_html__( '%s members strong — connect, follow causes, and grow the voice of Dharma together.', 'sampreshan-child' ),
-                esc_html( number_format_i18n( $total ) )
-            );
-            ?>
-        </p>
+        <p class="sp-users__sub"><?php esc_html_e( 'Search for a member by name or handle. Open a profile to read the details they have shared, or see how many petitions they have started on their directory card.', 'sampreshan-child' ); ?></p>
     </header>
 
     <form class="sp-users__filters" method="get" action="<?php echo esc_url( get_permalink() ); ?>" role="search">
@@ -61,6 +53,7 @@ $bb_members_url = function_exists( 'bp_get_members_directory_permalink' ) ? bp_g
     </form>
 
     <?php if ( ! empty( $members ) ) : ?>
+        <p class="sp-users__count"><?php printf( esc_html( _n( '%s member found', '%s members found', $total, 'sampreshan-child' ) ), esc_html( number_format_i18n( $total ) ) ); ?></p>
         <div class="sp-member-grid" data-sp-infinite>
             <?php foreach ( $members as $m ) :
                 $mid      = (int) $m->ID;

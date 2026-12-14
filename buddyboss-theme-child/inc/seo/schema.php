@@ -118,8 +118,10 @@ function sp_seo_print_schema() {
     /* --- Cause category page --- */
     elseif ( is_page_template( 'template-category.php' ) ) {
         $slug = get_post_field( 'post_name', get_queried_object_id() );
-        $term = str_replace( 'category-', '', (string) $slug );
+        $term = sp_cause_page_term_slug( (string) $slug );
         $ids  = $term ? sp_seo_petition_ids( array(
+            'paged' => max( 1, (int) get_query_var( 'paged' ) ),
+            'orderby' => array( 'date' => 'DESC', 'ID' => 'DESC' ),
             'tax_query' => array( array( 'taxonomy' => 'cause_category', 'field' => 'slug', 'terms' => $term ) ),
         ) ) : array();
         $graph = array(
@@ -393,8 +395,20 @@ function sp_seo_print_fallback_schema() {
         return;
     }
     $graph = sp_seo_print_schema();
+    if ( ! $graph && is_page() ) {
+        $id = get_queried_object_id();
+        $url = get_permalink( $id );
+        $graph = array(
+            '@context' => 'https://schema.org',
+            '@type'    => is_page( 'contact' ) ? 'ContactPage' : ( is_page( 'about' ) ? 'AboutPage' : 'WebPage' ),
+            '@id'      => $url . '#webpage',
+            'url'      => $url,
+            'name'     => get_the_title( $id ),
+            'isPartOf' => array( '@type' => 'WebSite', '@id' => home_url( '/#website' ), 'url' => home_url( '/' ) ),
+        );
+    }
     if ( $graph ) {
-        echo '<script type="application/ld+json">' . wp_json_encode( $graph, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
+        echo '<script type="application/ld+json">' . wp_json_encode( $graph, JSON_HEX_TAG | JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ) . '</script>' . "\n";
     }
 }
 
@@ -405,6 +419,9 @@ add_action( 'wp_head', 'sp_seo_print_fallback_schema', 99 );
 
 /** Stable titles and descriptions for the public SampreShan information pages. */
 function sp_seo_public_description( $description ) {
+    if ( is_page() && '' !== (string) get_post_meta( get_queried_object_id(), 'rank_math_description', true ) ) {
+        return $description;
+    }
     if ( is_front_page() ) {
         return 'SampreShan: one free, public place for accurate information on the Shankaracharya Peeths, their Acharyas and sampradayas, with a live calendar of programmes, community dialogue and public causes.';
     }
@@ -486,6 +503,9 @@ function sp_seo_public_description( $description ) {
 add_filter( 'rank_math/frontend/description', 'sp_seo_public_description', 30 );
 
 function sp_seo_public_title( $title ) {
+    if ( is_page() && '' !== (string) get_post_meta( get_queried_object_id(), 'rank_math_title', true ) ) {
+        return $title;
+    }
     if ( is_front_page() ) {
         return 'SampreShan | Peeths, Acharyas & Dharma Calendar in One Place';
     }
@@ -508,6 +528,9 @@ function sp_seo_public_title( $title ) {
     return $title;
 }
 add_filter( 'rank_math/frontend/title', 'sp_seo_public_title', 30 );
+add_filter( 'rank_math/opengraph/type', static function ( $type ) {
+    return is_page() ? 'website' : $type;
+} );
 
 function sp_seo_private_page_robots( $robots ) {
     if ( is_page() && in_array( (string) get_post_field( 'post_name', get_queried_object_id() ), array( 'login', 'register', 'dashboard', 'settings', 'my-petitions', 'signed-petitions', 'account-security' ), true ) ) {

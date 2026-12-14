@@ -65,7 +65,7 @@ if ( 'POST' === $_SERVER['REQUEST_METHOD'] && isset( $_POST['sp_contact_nonce'] 
         </div>
         <h1 class="sp-page__hero-title"><?php esc_html_e( 'Contact Us', 'sampreshan-child' ); ?></h1>
         <p class="sp-page__hero-sub">
-            <?php esc_html_e( 'Have a question, suggestion, or want to collaborate? We would love to hear from you.', 'sampreshan-child' ); ?>
+            <?php esc_html_e( 'Contact the SampreShan team for help with a petition, a technical issue or a collaboration. If your message is about a page or petition, include its link so the team can find it.', 'sampreshan-child' ); ?>
         </p>
     </header>
 
@@ -119,7 +119,7 @@ if ( 'POST' === $_SERVER['REQUEST_METHOD'] && isset( $_POST['sp_contact_nonce'] 
                 <div class="sp-page__content" style="text-align: center; padding: 2rem 0;">
                     <?php sp_icon_auto( 'check', 'sp-icon--3xl sp-icon--success', __( 'Sent', 'sampreshan-child' ) ); ?>
                     <h3 style="margin: 1rem 0 0.5rem; color: var(--success, #2D7A4D);"><?php esc_html_e( 'Message Sent!', 'sampreshan-child' ); ?></h3>
-                    <p><?php esc_html_e( 'Thank you for reaching out. We will get back to you within 48 hours.', 'sampreshan-child' ); ?></p>
+                    <p><?php esc_html_e( 'Thank you for contacting the SampreShan team.', 'sampreshan-child' ); ?></p>
                 </div>
             <?php else : ?>
 

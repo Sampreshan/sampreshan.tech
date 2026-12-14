@@ -58,14 +58,16 @@ $sp_pigeon    = get_stylesheet_directory_uri() . '/assets/brand/pigeon-logo';
     <meta charset="<?php bloginfo( 'charset' ); ?>" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#FF9933" />
-    <title><?php
-        $titles = array(
-            'login'         => __( 'Sign In', 'sampreshan-child' ),
-            'register'      => __( 'Join SampreShan', 'sampreshan-child' ),
-            'lostpassword'  => __( 'Reset Password', 'sampreshan-child' ),
-        );
-        echo esc_html( $titles[ $action ] . ' — ' . get_bloginfo( 'name' ) );
-    ?></title>
+    <?php
+    // Let the title-tag handler output the single document title.
+    if ( 'lostpassword' === $action ) {
+        $reset_title = static function () {
+            return __( 'Reset Password', 'sampreshan-child' ) . ' | ' . get_bloginfo( 'name' );
+        };
+        add_filter( 'rank_math/frontend/title', $reset_title, 50 );
+        add_filter( 'pre_get_document_title', $reset_title, 50 );
+    }
+    ?>
     <?php wp_head(); ?>
 </head>
 <body class="sp-login-body<?php echo $digits_active ? ' sp-login-body--digits' : ''; ?>">
