@@ -519,6 +519,9 @@ require_once get_stylesheet_directory() . '/inc/parampara-data.php';
 require_once get_stylesheet_directory() . '/inc/parampara.php';
 require_once get_stylesheet_directory() . '/inc/ai-agent/ajax.php';
 require_once get_stylesheet_directory() . '/inc/quiz/quiz.php';
+if ( is_readable( get_stylesheet_directory() . '/inc/contact-leads.php' ) ) {
+    require_once get_stylesheet_directory() . '/inc/contact-leads.php';
+}
 
 /**
  * Skip link — the first focusable element on every page (WCAG 2.4.1).
