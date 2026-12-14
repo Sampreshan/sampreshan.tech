@@ -67,6 +67,14 @@ if ( ! function_exists( 'sp_register_petition_cpt' ) ) {
     add_action( 'init', 'sp_register_petition_cpt' );
 }
 
+/** Return the petition taxonomy slug represented by a cause landing page. */
+function sp_cause_page_term_slug( $page_slug ) {
+    if ( 'category-environmental-causes' === $page_slug ) {
+        return 'environmental';
+    }
+    return preg_replace( '/^category-/', '', (string) $page_slug );
+}
+
 if ( ! function_exists( 'sp_register_cause_taxonomy' ) ) {
     /**
      * Register the `cause_category` custom taxonomy.

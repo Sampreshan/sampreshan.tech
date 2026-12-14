@@ -86,6 +86,9 @@ add_action(
 );
 
 function sp_migrated_page_description( $description ) {
+    if ( is_page() && '' !== (string) get_post_meta( get_queried_object_id(), 'rank_math_description', true ) ) {
+        return $description;
+    }
     if ( ! sp_is_migrated_acharya_page() ) {
         return $description;
     }

@@ -483,6 +483,13 @@ function sp_campaign_assets() {
         'flowers' => array( $kit . 'sym-lotus-64.webp', $kit . 'sym-tulsi-64.webp', $kit . 'sym-bel-patra-64.webp', $kit . 'sym-diya-64.webp' ),
     ) );
 }
+add_action( 'wp_enqueue_scripts', static function () {
+    if ( is_page() ) {
+        $path = '/assets/css/page-controls.css';
+        wp_enqueue_style( 'sp-page-controls', get_stylesheet_directory_uri() . $path, array(), (string) filemtime( get_stylesheet_directory() . $path ) );
+    }
+}, 110 );
+
 add_action( 'wp_enqueue_scripts', 'sp_campaign_assets', 30 );
 
 /**

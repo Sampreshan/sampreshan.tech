@@ -1,0 +1,45 @@
+/* Controls that rendered below 44px on the site's WordPress pages. */
+main :is(.btn, .sp-fu-btn, .post-card__action, .sp-contact-form__input,
+    #sp-quiz-name, .vp-auth__link, .sp-dash-link, .sp-users__title-eye,
+    .sp-iconlib__toc a, .sp-dcal__nav button, button.sp-dcal__d) {
+    box-sizing: border-box;
+    min-height: 44px;
+    min-width: 44px;
+}
+main .sp-iconlib__toc a {
+    display: inline-flex;
+    align-items: center;
+}
+.sp-dcal { container-type: inline-size; }
+.sp-dcal .sp-dcal__days { grid-template-columns: repeat(7, minmax(44px, 1fr)); }
+@container (max-width: 730px) {
+    .sp-dcal .sp-dcal__grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 480px) {
+    .sp-dcal .sp-dcal__cal {
+        box-sizing: border-box;
+        width: max(100%, 310px);
+        max-width: none;
+        margin-inline: min(0px, calc((100% - 310px) / 2));
+        padding-inline: 0;
+    }
+    .sp-dcal .sp-dcal__days { gap: 0; }
+}
+.mobile-tab-nav a.mobile-tab-nav__item { min-height: 44px; }
+main .sp-iconlib__grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 11rem), 1fr)); }
+main .sp-iconlib__name { word-break: normal; overflow-wrap: normal; }
+@media (max-width: 600px) {
+    main .sp-dcal__list article { flex-wrap: wrap; }
+    main .sp-dcal__list article > div { min-width: min(100%, 12rem); }
+    main .sp-dcal__tile h3 a { overflow-wrap: normal; word-break: normal; }
+}
+main :is(.sp-save-btn, .sp-fu-tab, .sp-form-input, .sp-avatar-field__input, .sp-dash-filter__btn) {
+    box-sizing: border-box;
+    min-width: 44px;
+    min-height: 44px;
+}
+@media (max-width: 600px) {
+    main .sp-dash-top__actions .btn { flex: 1 1 8rem; }
+    main .sp-dashboard-feed__item { display: flex; flex-direction: column; align-items: flex-start; }
+    main .sp-dashboard-feed__body { width: 100%; min-width: 0; }
+}
